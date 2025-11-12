@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* CSS Básico para que se vea bien */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 10px auto;
+            padding: 10px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        header h1 {
+            color: #1a237e; /* Un azul oscuro */
+            margin: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        nav button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #3949ab; /* Azul */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            flex-grow: 1;
+            margin: 0 5px;
+        }
+        nav button.active {
+            background-color: #1a237e; /* Azul más oscuro */
+        }
+        nav button:hover {
+            opacity: 0.9;
+        }
+        .content-section {
+            display: none; /* Ocultas por defecto */
+        }
+        .content-section.active {
+            display: block; /* Se muestra la activa */
+        }
+        iframe {
+            width: 100%;
+            height: 75vh; /* 75% de la altura de la pantalla */
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Torneo de Fútbol Bonifacio +45</h1>
+        </header>
+
+        <nav>
+            <button onclick="showTab('tablas')" class="active">Tablas</button>
+            <button onclick="showTab('fixture')">Fixture</button>
+            <button onclick="showTab('goleadores')">Goleadores</button>
+        </nav>
+
+        <div id="tablas" class="content-section active">
+            <h2>Tablas de Posiciones</h2>
+            <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSfl6t_XTXcneSE6LkK-5-zEgjz4BDQdP_6vkbJLN51eH_10DNHJ5JE5uEjpDJituDUERt0Fl7drEMs/pubhtml?gid=412765336&single=true "></iframe>
+        </div>
+
+        <div id="fixture" class="content-section">
+            <h2>Fixture y Resultados</h2>
+            <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSfl6t_XTXcneSE6LkK-5-zEgjz4BDQdP_6vkbJLN51eH_10DNHJ5JE5uEjpDJituDUERt0Fl7drEMs/pubhtml?gid=978511981&single=true "></iframe>
+        </div>
+
+        <div id="goleadores" class="content-section">
+            <h2>Tabla de Goleadores</h2>
+            <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSfl6t_XTXcneSE6LkK-5-zEgjz4BDQdP_6vkbJLN51eH_10DNHJ5JE5uEjpDJituDUERt0Fl7drEMs/pubhtml?gid=297304977&single=true "></iframe>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript para manejar las pestañas
+        function showTab(tabId) {
+            // Ocultar todas las secciones
+            var sections = document.getElementsByClassName('content-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+
+            // Ocultar todos los botones
+            var buttons = document.querySelectorAll('nav button');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // Mostrar la sección clickeada
+            document.getElementById(tabId).classList.add('active');
+
+            // Resaltar el botón clickeado
+            // Esto busca el botón que tiene el onclick="showTab('id')"...
+            var activeButton = document.querySelector('nav button[onclick="showTab(\'' + tabId + '\')"]');
+            activeButton.classList.add('active');
+        }
+    </script>
+</body>
+</html>
